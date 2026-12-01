@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c8102e">
+  <title>Espace MUSCU — Connexion</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #17283b;
+      background: #090909;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --navy: #122a43;
+      --blue: #1769aa;
+      --muted: #64748b;
+      --line: #dce4ec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; min-height: 100vh; }
+
+    button, input, select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .login-screen {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      background: linear-gradient(135deg, #c8102e 0%, #090909 100%);
+    }
+
+    .login-screen::before, .app-shell::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: url("logo-association.png") center / min(148.72vw, 1386px) no-repeat;
+      content: "";
+      opacity: .16;
+      pointer-events: none;
+    }
+
+    .login-card {
+      width: min(100%, 440px);
+      padding: 38px;
+      border: 1px solid #e6ebf0;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 18px 55px #18334c14;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 26px;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    .login-card h1 {
+      margin-bottom: 8px;
+      color: var(--navy);
+      font-size: 27px;
+      letter-spacing: -.03em;
+    }
+
+    .intro, .hint { color: var(--muted); line-height: 1.55; }
+    .intro { margin-bottom: 26px; }
+
+    .field { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #cbd6e1;
+      border-radius: 9px;
+      background: #fff;
+      color: #17283b;
+    }
+
+    input:focus, select:focus, button:focus-visible, a:focus-visible {
+      outline: 3px solid #78b9ee;
+      outline-offset: 2px;
+    }
+
+    .hint { margin: 7px 0 0; font-size: 13px; }
+
+    .primary-button {
+      width: 100%;
+      min-height: 47px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+    }
+
+    .primary-button:hover { background: #10588f; }
+
+    .error-message {
+      min-height: 21px;
+      margin: 12px 0 0;
+      color: #b42318;
+      font-size: 14px;
+    }
+
+    .security-note {
+      margin: 22px 0 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: #fff7e6;
+      color: #78520a;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    [hidden] { display: none !important; }
+
+    .app-shell {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #c8102e 0%, #090909 100%);
+    }
+
+    .topbar {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px clamp(18px, 5vw, 64px);
+      background: var(--navy);
+      color: white;
+    }
+
+    .topbar-brand { font-size: 16px; font-weight: 750; letter-spacing: .02em; }
+    .topbar-user { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+
+    .logout-button {
+      padding: 8px 12px;
+      border: 1px solid #ffffff70;
+      border-radius: 7px;
+      background: transparent;
+      color: white;
+    }
+
+    .logout-button:hover { background: #ffffff18; }
+
+    .workspace {
+      display: grid;
+      width: min(1200px, 100%);
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 36px;
+      margin: 0 auto;
+      padding: 38px 28px 64px;
+    }
+
+    .sidebar { padding-top: 10px; }
+    .sidebar-label {
+      margin: 0 0 12px 10px;
+      color: #f0dadd;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .nav-list { display: grid; gap: 5px; }
+
+    .nav-button {
+      width: 100%;
+      padding: 11px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #fff;
+      text-align: left;
+    }
+
+    .nav-button:hover { background: #ffffff20; }
+    .nav-button[aria-current="page"] { background: #ffffff30; color: #fff; font-weight: 700; }
+
+    main { min-width: 0; }
+    .page-eyebrow {
+      margin-bottom: 9px;
+      color: #ffd1d8;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    main h1 { margin-bottom: 10px; color: #fff; font-size: clamp(26px, 4vw, 36px); }
+    .page-description { max-width: 660px; margin-bottom: 28px; color: #f0dadd; line-height: 1.6; }
+
+    .content-card {
+      margin-bottom: 16px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+    }
+
+    .carousel-stage {
+      position: relative;
+      height: clamp(320px, 38vw, 440px);
+      margin: 8px 0 12px;
+      overflow: hidden;
+      perspective: 1200px;
+      perspective-origin: center;
+    }
+
+    .carousel-axis {
+      position: absolute;
+      z-index: 0;
+      top: 8%;
+      bottom: 8%;
+      left: 18%;
+      width: 2px;
+      background: linear-gradient(transparent, #ffffffa8 18%, #ffffffa8 82%, transparent);
+      box-shadow: 0 0 14px #ffffff70;
+    }
+
+    .carousel-track {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+
+    .carousel-card {
+      position: absolute;
+      top: 50%;
+      left: 18%;
+      width: min(64%, 660px);
+      max-height: calc(100% - 32px);
+      margin: 0;
+      overflow: auto;
+      box-shadow: 0 24px 65px #0008;
+      backface-visibility: hidden;
+      transform: translateY(-50%) rotateY(0deg);
+      transform-origin: left center;
+      transition: transform 850ms cubic-bezier(.645, .045, .355, 1), box-shadow 850ms ease;
+    }
+
+    .carousel-card.is-turning { box-shadow: 0 28px 75px #000b; }
+
+    .carousel-controls {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(8px, 2vw, 16px);
+      pointer-events: none;
+    }
+
+    .carousel-arrow {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid #ffffffa8;
+      border-radius: 50%;
+      background: #122a43e8;
+      color: #fff;
+      font-size: 30px;
+      line-height: 1;
+      pointer-events: auto;
+      box-shadow: 0 8px 24px #0008;
+    }
+
+    .carousel-arrow:hover { background: #1769aa; }
+    .carousel-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .content-card h2 { margin-bottom: 8px; color: var(--navy); font-size: 18px; }
+    .content-card p { margin-bottom: 0; color: #53657a; line-height: 1.55; }
+    .empty-note { color: var(--muted); font-size: 14px; }
+
+    .doc-list { display: grid; gap: 10px; margin-top: 16px; }
+
+    .doc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #145e99;
+      text-decoration: none;
+    }
+
+    .doc-link:hover { background: #f5f9fc; }
+    .doc-link span:last-child { color: var(--muted); font-size: 12px; }
+    .prototype-label { color: #f0dadd; font-size: 12px; }
+
+    @media (max-width: 700px) {
+      .workspace { grid-template-columns: 1fr; gap: 24px; padding: 24px 18px 48px; }
+      .nav-list { display: flex; overflow-x: auto; padding-bottom: 5px; }
+      .nav-button { width: auto; flex: 0 0 auto; white-space: nowrap; }
+      .sidebar-label { margin-left: 0; }
+      .login-card { padding: 28px 22px; }
+      .topbar { padding-right: 16px; padding-left: 16px; }
+      .carousel-card {
+        width: min(64%, 420px);
+      }
+      .carousel-arrow { width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <section id="login-screen" class="login-screen" aria-labelledby="login-title">
+    <form id="login-form" class="login-card">
+      <img class="brand-mark" src="logo-association.png" alt="Logo de l’association">
+      <h1 id="login-title">Espace de connexion</h1>
+      <p class="intro">Connectez-vous pour accéder aux informations de l’association.</p>
+
+      <div class="field">
+        <label for="profile">Votre profil</label>
+        <select id="profile" name="profile" required>
+          <option value="president">Président</option>
+          <option value="coachs">Coachs</option>
+          <option value="ca">Membre C.A.</option>
+          <option value="benevoles">Bénévoles</option>
+        </select>
+      </div>
+
+      <div id="password-field" class="field">
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
+      </div>
+
+      <div id="volunteer-field" class="field" hidden>
+        <label for="volunteer-name">Prénom du bénévole</label>
+        <input id="volunteer-name" name="volunteerName" type="text" autocomplete="given-name">
+        <p class="hint">Aucun mot de passe n’est demandé pour cet espace.</p>
+      </div>
+
+      <button class="primary-button" type="submit">Se connecter</button>
+      <p id="login-error" class="error-message" role="alert" aria-live="polite"></p>
+      <p class="security-note">
+        Maquette de démonstration : sur GitHub Pages, cette vérification est visible et contournable.
+        N’y placez pas de documents confidentiels ni de données personnelles.
+      </p>
+    </form>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-brand">Espace MUSCU</div>
+      <div class="topbar-user">
+        <span id="session-label"></span>
+        <button id="logout-button" class="logout-button" type="button">Déconnexion</button>
+      </div>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Navigation principale">
+        <p class="sidebar-label">Navigation</p>
+        <nav id="page-navigation" class="nav-list"></nav>
+      </aside>
+      <main id="page-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <script>
+    const profiles = {
+      president: { label: "Président", password: "130816" },
+      coachs: { label: "Coachs", password: "usgmuscu" },
+      ca: { label: "Membre C.A.", password: "conseil" },
+      benevoles: { label: "Bénévoles" }
+    };
+
+    const pages = [
+      {
+        id: "accueil",
+        title: "Accueil",
+        access: ["president", "coachs", "ca", "benevoles"],
+        description: "Bienvenue dans l’espace de l’association. Choisissez une rubrique dans le menu pour consulter son contenu.",
+        cards: [
+          { title: "Votre espace associatif", text: "Cette page est un point de départ. Ajoutez ici les actualités et informations utiles à tous les profils." }
+        ]
+      },
+      {
+        id: "benevoles",
+        title: "Espace bénévoles",
+        access: ["president", "benevoles"],
+        description: "Informations pratiques et documents utiles aux bénévoles.",
+        cards: [
+          { title: "Événements et missions", text: "Ajoutez ici les prochaines dates, les besoins en bénévoles et les consignes d’organisation." },
+          {
+            title: "Planning des jours spéciaux",
+            text: "Consultez les dates et horaires des jours spéciaux.",
+            link: "https://presidentusgmusculation.github.io/planning-coach/dimanches.html",
+            linkLabel: "Planning des dimanches"
+          },
+          { title: "Documents utiles", documents: ["Consignes bénévoles", "Planning des événements"] }
+        ]
+      },
+      {
+        id: "coachs",
+        title: "Espace coachs",
+        access: ["president", "coachs"],
+        description: "Entraînements, organisation sportive et documents réservés aux coachs.",
+        cards: [
+          { title: "Entraînements", text: "Ajoutez ici les horaires, informations de séances et annonces sportives." },
+          {
+            title: "Planning des coachs",
+            text: "Consultez le planning des coachs en ligne.",
+            link: "https://presidentusgmusculation.github.io/planning-coach/",
+            linkLabel: "Ouvrir le planning des coachs"
+          },
+          {
+            title: "Documents Cadres",
+            link: "https://github.com/presidentusgmusculation/organisation-USG/blob/9f2095101d807e6d7f45c2e0b5a8be7ba54793e5/Notes%20internes/Proc%C3%A9dure%20logique%20pour%20achat.pdf",
+            linkLabel: "Procédure logique pour achat (PDF)"
+          },
+          { title: "Documents coachs", documents: ["Planning des entraînements", "Documents techniques"] }
+        ]
+      },
+      {
+        id: "ca",
+        title: "Espace C.A.",
+        access: ["president", "ca"],
+        description: "Informations et documents de travail du conseil d’administration.",
+        cards: [
+          { title: "Réunions", text: "Ajoutez ici les prochaines réunions, ordres du jour et comptes rendus." },
+          {
+            title: "Planning des jours spéciaux",
+            text: "Consultez les dates et horaires des jours spéciaux.",
+            link: "https://presidentusgmusculation.github.io/planning-coach/dimanches.html",
+            linkLabel: "Planning des dimanches"
+          },
+          { title: "Documents du C.A.", documents: ["Ordre du jour", "Compte rendu de réunion"] }
+        ]
+      },
+      {
+        id: "administration",
+        title: "Administration",
+        access: ["president"],
+        description: "Rubrique réservée au président pour l’administration de l’espace associatif.",
+        cards: [
+          { title: "Gestion des contenus", text: "Ajoutez ici les liens de gestion, les informations générales et les documents à organiser." },
+          { title: "Documents administratifs", documents: ["Documents administratifs"] }
+        ]
+      }
+    ];
+
+    const loginScreen = document.querySelector("#login-screen");
+    const loginForm = document.querySelector("#login-form");
+    const profileSelect = document.querySelector("#profile");
+    const passwordField = document.querySelector("#password-field");
+    const passwordInput = document.querySelector("#password");
+    const volunteerField = document.querySelector("#volunteer-field");
+    const volunteerName = document.querySelector("#volunteer-name");
+    const loginError = document.querySelector("#login-error");
+    const appShell = document.querySelector("#app-shell");
+    const navigation = document.querySelector("#page-navigation");
+    const pageContent = document.querySelector("#page-content");
+    let activeProfile = null;
+    let activePageId = "accueil";
+
+    function updateLoginFields() {
+      const isVolunteer = profileSelect.value === "benevoles";
+      passwordField.hidden = isVolunteer;
+      volunteerField.hidden = !isVolunteer;
+      passwordInput.required = !isVolunteer;
+      volunteerName.required = isVolunteer;
+      loginError.textContent = "";
+    }
+
+    function renderPage(pageId) {
+      const page = pages.find((item) => item.id === pageId && item.access.includes(activeProfile));
+      if (!page) return;
+      activePageId = page.id;
+      navigation.replaceChildren();
+
+      pages.filter((item) => item.access.includes(activeProfile)).forEach((item) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "nav-button";
+        button.textContent = item.title;
+        if (item.id === activePageId) button.setAttribute("aria-current", "page");
+        button.addEventListener("click", () => renderPage(item.id));
+        navigation.append(button);
+      });
+
+      pageContent.replaceChildren();
+      const eyebrow = document.createElement("p");
+      eyebrow.className = "page-eyebrow";
+      eyebrow.textContent = "Espace associatif";
+      const heading = document.createElement("h1");
+      heading.textContent = page.title;
+      const description = document.createElement("p");
+      description.className = "page-description";
+      description.textContent = page.description;
+      pageContent.append(eyebrow, heading, description);
+
+      let cardContainer = pageContent;
+      const cardSections = [];
+      let updateCarousel = null;
+      if (page.cards.length > 1) {
+        const stage = document.createElement("div");
+        stage.className = "carousel-stage";
+        stage.setAttribute("role", "region");
+        stage.setAttribute("aria-roledescription", "carrousel");
+        stage.setAttribute("aria-label", `Sections de ${page.title}`);
+        const axis = document.createElement("div");
+        axis.className = "carousel-axis";
+        axis.setAttribute("aria-hidden", "true");
+        const track = document.createElement("div");
+        track.className = "carousel-track";
+
+        const controls = document.createElement("div");
+        controls.className = "carousel-controls";
+        const previousButton = document.createElement("button");
+        previousButton.type = "button";
+        previousButton.className = "carousel-arrow";
+        previousButton.setAttribute("aria-label", "Afficher la section précédente");
+        previousButton.textContent = "‹";
+        const nextButton = document.createElement("button");
+        nextButton.type = "button";
+        nextButton.className = "carousel-arrow";
+        nextButton.setAttribute("aria-label", "Afficher la section suivante");
+        nextButton.textContent = "›";
+        const status = document.createElement("span");
+        status.className = "carousel-status";
+        status.setAttribute("aria-live", "polite");
+        status.setAttribute("aria-atomic", "true");
+        controls.append(previousButton, status, nextButton);
+        stage.append(axis, track, controls);
+        pageContent.append(stage);
+        cardContainer = track;
+
+        let currentIndex = 0;
+        let isTurning = false;
+        updateCarousel = (step) => {
+          if (isTurning) return;
+          const nextIndex = (currentIndex + step + page.cards.length) % page.cards.length;
+          const outgoing = cardSections[currentIndex];
+          const incoming = cardSections[nextIndex];
+          isTurning = true;
+          previousButton.disabled = true;
+          nextButton.disabled = true;
+          outgoing.inert = true;
+          outgoing.setAttribute("aria-hidden", "true");
+          incoming.inert = false;
+          incoming.setAttribute("aria-hidden", "false");
+          incoming.style.visibility = "visible";
+          incoming.style.zIndex = "1";
+          outgoing.style.visibility = "visible";
+          outgoing.style.zIndex = "2";
+          outgoing.style.transformOrigin = "left center";
+          incoming.style.transform = "translateY(-50%) rotateY(0deg)";
+          outgoing.style.transform = "translateY(-50%) rotateY(0deg)";
+          void outgoing.offsetWidth;
+          outgoing.classList.add("is-turning");
+          outgoing.style.transform = `translateY(-50%) rotateY(${step > 0 ? -180 : 180}deg)`;
+          currentIndex = nextIndex;
+          status.textContent = `Section ${currentIndex + 1} sur ${page.cards.length} : ${page.cards[currentIndex].title}`;
+
+          const finishTurn = (event) => {
+            if (event.propertyName !== "transform") return;
+            outgoing.removeEventListener("transitionend", finishTurn);
+            outgoing.classList.remove("is-turning");
+            outgoing.style.visibility = "hidden";
+            outgoing.style.zIndex = "0";
+            outgoing.style.transform = "translateY(-50%) rotateY(0deg)";
+            incoming.style.zIndex = "2";
+            isTurning = false;
+            previousButton.disabled = false;
+            nextButton.disabled = false;
+          };
+          outgoing.addEventListener("transitionend", finishTurn);
+        };
+        previousButton.addEventListener("click", () => updateCarousel(-1));
+        nextButton.addEventListener("click", () => updateCarousel(1));
+        status.textContent = `Section 1 sur ${page.cards.length} : ${page.cards[0].title}`;
+      }
+
+      page.cards.forEach((card, index) => {
+        const section = document.createElement("section");
+        section.className = "content-card";
+        if (cardContainer !== pageContent) {
+          section.classList.add("carousel-card");
+          section.style.visibility = index === 0 ? "visible" : "hidden";
+          section.style.zIndex = index === 0 ? "2" : "0";
+          section.inert = index !== 0;
+          section.setAttribute("aria-hidden", String(index !== 0));
+          cardSections.push(section);
+        }
+        const cardHeading = document.createElement("h2");
+        cardHeading.textContent = card.title;
+        section.append(cardHeading);
+
+        if (card.link) {
+          if (card.text) {
+            const text = document.createElement("p");
+            text.textContent = card.text;
+            section.append(text);
+          }
+          const link = document.createElement("a");
+          link.className = "doc-link";
+          link.href = card.link;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = card.linkLabel;
+          section.append(link);
+        } else if (card.documents) {
+          const note = document.createElement("p");
+          note.className = "empty-note";
+          note.textContent = "Remplacez ces exemples par les liens vers vos documents.";
+          const list = document.createElement("div");
+          list.className = "doc-list";
+          card.documents.forEach((name) => {
+            const link = document.createElement("a");
+            link.className = "doc-link";
+            link.href = "#";
+            link.addEventListener("click", (event) => event.preventDefault());
+            const linkName = document.createElement("span");
+            linkName.textContent = name;
+            const status = document.createElement("span");
+            status.textContent = "Lien à ajouter";
+            link.append(linkName, status);
+            list.append(link);
+          });
+          section.append(note, list);
+        } else {
+          const text = document.createElement("p");
+          text.textContent = card.text;
+          section.append(text);
+        }
+        cardContainer.append(section);
+      });
+
+      const prototypeLabel = document.createElement("p");
+      prototypeLabel.className = "prototype-label";
+      prototypeLabel.textContent = "Maquette : les contrôles d’accès sont uniquement visuels.";
+      pageContent.append(prototypeLabel);
+      pageContent.focus();
+    }
+
+    profileSelect.addEventListener("change", updateLoginFields);
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const selectedProfile = profileSelect.value;
+      const profile = profiles[selectedProfile];
+
+      if (selectedProfile === "benevoles") {
+        if (!volunteerName.value.trim()) {
+          loginError.textContent = "Veuillez renseigner votre prénom.";
+          volunteerName.focus();
+          return;
+        }
+      } else if (passwordInput.value !== profile.password) {
+        loginError.textContent = "Mot de passe incorrect.";
+        passwordInput.focus();
+        return;
+      }
+
+      activeProfile = selectedProfile;
+      const identity = selectedProfile === "benevoles"
+        ? `${profile.label} — ${volunteerName.value.trim()}`
+        : profile.label;
+      document.querySelector("#session-label").textContent = identity;
+      loginScreen.hidden = true;
+      appShell.hidden = false;
+      renderPage("accueil");
+    });
+
+    document.querySelector("#logout-button").addEventListener("click", () => {
+      activeProfile = null;
+      loginForm.reset();
+      updateLoginFields();
+      appShell.hidden = true;
+      loginScreen.hidden = false;
+      profileSelect.focus();
+    });
+
+    updateLoginFields();
+  </script>
+</body>
+</html>
