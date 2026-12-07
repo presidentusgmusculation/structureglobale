@@ -93,8 +93,22 @@
       text-decoration: none;
     }
 
+    .page-sidebar button {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+    }
+
     .page-sidebar a:hover,
-    .page-sidebar a:focus-visible {
+    .page-sidebar a:focus-visible,
+    .page-sidebar button:hover {
       background: #ffffff20;
     }
 
@@ -339,6 +353,7 @@
     <nav class="page-sidebar" aria-label="Navigation de la main courante">
       <a href="#new-event" class="is-active" aria-current="page">Nouvel événement</a>
       <a href="#journal-heading">Historique de la main courante</a>
+      <button id="back-previous-button" type="button">Retour</button>
       <a class="back-home-link" href="index.html?retour=accueil">Retour Accueil</a>
     </nav>
 
@@ -431,12 +446,17 @@
     const tokenInput = document.querySelector("#github-token");
     const saveTokenButton = document.querySelector("#save-token");
     const saveEventButton = document.querySelector("#save-event");
+    const backPreviousButton = document.querySelector("#back-previous-button");
 
     let journalEntries = [];
     let journalSha = null;
     const isPresident =
       sessionStorage.getItem("muscu-active-profile") === "president" ||
       localStorage.getItem("muscu-active-profile") === "president";
+
+    backPreviousButton.addEventListener("click", () => {
+      window.location.href = "index.html?retour=coachs";
+    });
 
     eventDate.value = new Intl.DateTimeFormat("fr-CA", {
       year: "numeric",

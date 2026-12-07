@@ -248,102 +248,28 @@
       background: white;
     }
 
-    .carousel-stage {
-      position: relative;
-      height: clamp(320px, 38vw, 440px);
-      margin: 8px 0 12px;
-      overflow: hidden;
-      perspective: 1200px;
-      perspective-origin: center;
-    }
-
-    .carousel-previous-button {
+    .back-to-section-button {
       margin: 0 0 8px;
       padding: 8px 12px;
-      border: 1px solid #ffffff70;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      background: #122a43e8;
-      color: #fff;
+      background: #fff;
+      color: var(--navy);
     }
 
-    .carousel-previous-button:hover { background: #1769aa; }
-    .carousel-previous-button:disabled { cursor: not-allowed; opacity: .65; }
-
-    .carousel-axis {
-      position: absolute;
-      z-index: 0;
-      top: 8%;
-      bottom: 8%;
-      left: 18%;
-      width: 2px;
-      background: linear-gradient(transparent, #ffffffa8 18%, #ffffffa8 82%, transparent);
-      box-shadow: 0 0 14px #ffffff70;
-    }
-
-    .carousel-track {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      transform-style: preserve-3d;
-    }
-
-    .carousel-card {
-      position: absolute;
-      top: 50%;
-      left: 18%;
-      width: min(64%, 660px);
-      max-height: calc(100% - 32px);
-      margin: 0;
-      overflow: auto;
-      box-shadow: 0 24px 65px #0008;
-      backface-visibility: hidden;
-      transform: translateY(-50%) rotateY(0deg);
-      transform-origin: left center;
-      transition: transform 850ms cubic-bezier(.645, .045, .355, 1), box-shadow 850ms ease;
-    }
-
-    .carousel-card.is-turning { box-shadow: 0 28px 75px #000b; }
-
-    .carousel-controls {
-      position: absolute;
-      z-index: 2;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(8px, 2vw, 16px);
-      pointer-events: none;
-    }
-
-    .carousel-arrow {
-      display: grid;
-      width: 44px;
-      height: 44px;
-      place-items: center;
-      border: 1px solid #ffffffa8;
-      border-radius: 50%;
-      background: #122a43e8;
-      color: #fff;
-      font-size: 30px;
-      line-height: 1;
-      pointer-events: auto;
-      box-shadow: 0 8px 24px #0008;
-    }
-
-    .carousel-arrow:hover { background: #1769aa; }
-    .carousel-status {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
+    .back-to-section-button:hover { background: #f5f9fc; }
 
     .content-card h2 { margin-bottom: 8px; color: var(--navy); font-size: 18px; }
+    .document-subsection-title { margin: 20px 0 8px; color: var(--navy); font-size: 16px; }
+    .content-card-title-with-icon { display: flex; align-items: center; gap: 10px; }
+    .main-courante-icon { width: 30px; height: 30px; flex: 0 0 auto; color: var(--navy); }
+    .president-signature-image {
+      display: block;
+      width: 20%;
+      height: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
     .content-card p { margin-bottom: 0; color: #53657a; line-height: 1.55; }
     .empty-note { color: var(--muted); font-size: 14px; }
 
@@ -376,10 +302,6 @@
       .sidebar-label { margin-left: 0; }
       .login-card { padding: 28px 22px; }
       .topbar { padding-right: 16px; padding-left: 16px; }
-      .carousel-card {
-        width: min(64%, 420px);
-      }
-      .carousel-arrow { width: 40px; height: 40px; }
     }
   </style>
 </head>
@@ -466,7 +388,14 @@
         access: ["president", "coachs", "ca", "benevoles"],
         description: "Bienvenue dans l’espace de l’association. Choisissez une rubrique dans le menu pour consulter son contenu.",
         cards: [
-          { title: "Espace Coach", text: "Vous trouverez dans le menu de gauche votre espace réservé. Seuls les coachs (et le président pour l’administration) ont accès à cet espace." }
+          { title: "Espace Coach", text: "Vous trouverez dans le menu de gauche votre espace réservé. Seuls les coachs (et le président pour l’administration) ont accès à cet espace." },
+          {
+            title: "Tampon et signature",
+            access: ["president"],
+            imageTitle: "Tampon signé",
+            image: "tampon-signe-usg.jpg",
+            imageAlt: "Tampon et signature de l’association USG"
+          }
         ]
       },
       {
@@ -480,10 +409,6 @@
             title: "Planning des jours spéciaux",
             text: "Consultez les dates et horaires des jours spéciaux.",
             links: [
-              {
-                href: "https://presidentusgmusculation.github.io/planning-coach/dimanches.html",
-                label: "Planning des dimanches"
-              },
               {
                 href: "https://presidentusgmusculation.github.io/dimanches/",
                 label: "Cycles Dimanches Bénévoles"
@@ -499,7 +424,23 @@
         access: ["president", "coachs"],
         description: "Entraînements, organisation sportive et documents réservés aux coachs.",
         cards: [
-          { title: "Entraînements", text: "Ajoutez ici les horaires, informations de séances et annonces sportives." },
+          {
+            title: "Main courante",
+            text: "Consignez les événements particuliers survenus pendant votre poste.",
+            link: "main-courante.html",
+            linkLabel: "Ouvrir la main courante",
+            sameTab: true,
+            icon: "logbook"
+          },
+          {
+            title: "Documents utiles",
+            links: [
+              {
+                href: "https://raw.githubusercontent.com/presidentusgmusculation/documentsUSG/main/cerfa_15699-01.pdf",
+                label: "Télécharger le document CERFA 15699-01 (PDF)"
+              }
+            ]
+          },
           {
             title: "Planning",
             text: "Consultez le planning des coachs en ligne.",
@@ -516,16 +457,19 @@
           },
           {
             title: "Documents Cadres",
-            link: "https://github.com/presidentusgmusculation/organisation-USG/blob/9f2095101d807e6d7f45c2e0b5a8be7ba54793e5/Notes%20internes/Proc%C3%A9dure%20logique%20pour%20achat.pdf",
+            link: "https://raw.githubusercontent.com/presidentusgmusculation/documentsUSG/main/Proc%C3%A9dure%20logique%20pour%20achat.pdf",
             linkLabel: "Procédure logique pour achat (PDF)"
           },
-          { title: "Documents coachs", documents: ["Planning des entraînements", "Documents techniques"] },
           {
-            title: "Main courante",
-            text: "Consignez les événements particuliers survenus pendant votre poste.",
-            link: "main-courante.html",
-            linkLabel: "Ouvrir la main courante",
-            sameTab: true
+            title: "Documents coachs",
+            documents: [
+              {
+                title: "Fiche congé",
+                href: "https://github.com/presidentusgmusculation/documentsUSG/blob/main/fiche%20cong%C3%A9%20paysage.pdf"
+              },
+              "Documents techniques"
+            ],
+            subsections: ["Notes internes"]
           }
         ]
       },
@@ -552,8 +496,8 @@
           {
             title: "Planning des jours spéciaux",
             text: "Consultez les dates et horaires des jours spéciaux.",
-            link: "https://presidentusgmusculation.github.io/planning-coach/dimanches.html",
-            linkLabel: "Planning des dimanches"
+            link: "https://presidentusgmusculation.github.io/dimanches/index.html",
+            linkLabel: "Rotation des dimanches"
           },
           { title: "Documents du C.A.", documents: ["Ordre du jour", "Compte rendu de réunion"] }
         ]
@@ -628,13 +572,9 @@
 
       const previousButton = document.createElement("button");
       previousButton.type = "button";
-      previousButton.className = "carousel-previous-button";
-      previousButton.textContent = "Précédent";
-      previousButton.addEventListener("click", () => {
-        const volunteerPage = pages.find((page) => page.id === "benevoles");
-        const documentsIndex = volunteerPage.cards.findIndex((card) => card.title === "Documents utiles");
-        renderPage("benevoles", documentsIndex);
-      });
+      previousButton.className = "back-to-section-button";
+      previousButton.textContent = "Retour à l’espace bénévoles";
+      previousButton.addEventListener("click", () => renderPage("benevoles"));
 
       const eyebrow = document.createElement("p");
       eyebrow.className = "page-eyebrow";
@@ -681,10 +621,9 @@
       pageContent.focus();
     }
 
-    function renderPage(pageId, requestedCardIndex = 0) {
+    function renderPage(pageId) {
       const page = pages.find((item) => item.id === pageId && item.access.includes(activeProfile));
       if (!page) return;
-      const initialCardIndex = Math.min(Math.max(requestedCardIndex, 0), page.cards.length - 1);
       activePageId = page.id;
       navigation.replaceChildren();
 
@@ -709,108 +648,43 @@
       description.textContent = page.description;
       pageContent.append(eyebrow, heading, description);
 
-      let cardContainer = pageContent;
-      const cardSections = [];
-      let updateCarousel = null;
-      if (page.cards.length > 1 && activeProfile !== "president") {
-        const stage = document.createElement("div");
-        stage.className = "carousel-stage";
-        stage.setAttribute("role", "region");
-        stage.setAttribute("aria-roledescription", "carrousel");
-        stage.setAttribute("aria-label", `Sections de ${page.title}`);
-        const axis = document.createElement("div");
-        axis.className = "carousel-axis";
-        axis.setAttribute("aria-hidden", "true");
-        const track = document.createElement("div");
-        track.className = "carousel-track";
-
-        const controls = document.createElement("div");
-        controls.className = "carousel-controls";
-        const previousButton = document.createElement("button");
-        previousButton.type = "button";
-        previousButton.className = "carousel-arrow";
-        previousButton.setAttribute("aria-label", "Afficher la section précédente");
-        previousButton.textContent = "‹";
-        const nextButton = document.createElement("button");
-        nextButton.type = "button";
-        nextButton.className = "carousel-arrow";
-        nextButton.setAttribute("aria-label", "Afficher la section suivante");
-        nextButton.textContent = "›";
-        const status = document.createElement("span");
-        status.className = "carousel-status";
-        status.setAttribute("aria-live", "polite");
-        status.setAttribute("aria-atomic", "true");
-        controls.append(previousButton, status, nextButton);
-        stage.append(axis, track, controls);
-        pageContent.append(stage);
-        cardContainer = track;
-
-        let currentIndex = initialCardIndex;
-        let isTurning = false;
-        updateCarousel = (step) => {
-          if (isTurning) return;
-          const nextIndex = (currentIndex + step + page.cards.length) % page.cards.length;
-          const outgoing = cardSections[currentIndex];
-          const incoming = cardSections[nextIndex];
-          isTurning = true;
-          previousButton.disabled = true;
-          nextButton.disabled = true;
-          outgoing.inert = true;
-          outgoing.setAttribute("aria-hidden", "true");
-          incoming.inert = false;
-          incoming.setAttribute("aria-hidden", "false");
-          incoming.style.visibility = "visible";
-          incoming.style.zIndex = "1";
-          outgoing.style.visibility = "visible";
-          outgoing.style.zIndex = "2";
-          outgoing.style.transformOrigin = "left center";
-          incoming.style.transform = "translateY(-50%) rotateY(0deg)";
-          outgoing.style.transform = "translateY(-50%) rotateY(0deg)";
-          void outgoing.offsetWidth;
-          outgoing.classList.add("is-turning");
-          outgoing.style.transform = `translateY(-50%) rotateY(${step > 0 ? -180 : 180}deg)`;
-          currentIndex = nextIndex;
-          status.textContent = `Section ${currentIndex + 1} sur ${page.cards.length} : ${page.cards[currentIndex].title}`;
-
-          const finishTurn = (event) => {
-            if (event.propertyName !== "transform") return;
-            outgoing.removeEventListener("transitionend", finishTurn);
-            outgoing.classList.remove("is-turning");
-            outgoing.style.visibility = "hidden";
-            outgoing.style.zIndex = "0";
-            outgoing.style.transform = "translateY(-50%) rotateY(0deg)";
-            incoming.style.zIndex = "2";
-            isTurning = false;
-            previousButton.disabled = false;
-            nextButton.disabled = false;
-          };
-          outgoing.addEventListener("transitionend", finishTurn);
-        };
-        previousButton.addEventListener("click", () => updateCarousel(-1));
-        nextButton.addEventListener("click", () => updateCarousel(1));
-        status.textContent = `Section ${currentIndex + 1} sur ${page.cards.length} : ${page.cards[currentIndex].title}`;
-      }
-
-      page.cards.forEach((card, index) => {
+      page.cards.filter((card) => !card.access || card.access.includes(activeProfile)).forEach((card) => {
         const section = document.createElement("section");
         section.className = "content-card";
-        if (cardContainer !== pageContent) {
-          section.classList.add("carousel-card");
-          section.style.visibility = index === initialCardIndex ? "visible" : "hidden";
-          section.style.zIndex = index === initialCardIndex ? "2" : "0";
-          section.inert = index !== initialCardIndex;
-          section.setAttribute("aria-hidden", String(index !== initialCardIndex));
-          cardSections.push(section);
-        }
         const cardHeading = document.createElement("h2");
         const isVolunteerHomeCard = activePageId === "accueil" && activeProfile === "benevoles";
         const isPresidentHomeCard = activePageId === "accueil" && activeProfile === "president";
-        cardHeading.textContent = isVolunteerHomeCard
+        cardHeading.textContent = isVolunteerHomeCard && card.title === "Espace Coach"
           ? "Espace Bénévoles"
-          : isPresidentHomeCard
+          : isPresidentHomeCard && card.title === "Espace Coach"
             ? "Espace Président"
             : card.title;
+        if (card.icon === "logbook") {
+          cardHeading.classList.add("content-card-title-with-icon");
+          const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          icon.classList.add("main-courante-icon");
+          icon.setAttribute("viewBox", "0 0 64 64");
+          icon.setAttribute("fill", "none");
+          icon.setAttribute("stroke", "currentColor");
+          icon.setAttribute("stroke-width", "2.5");
+          icon.setAttribute("stroke-linecap", "round");
+          icon.setAttribute("stroke-linejoin", "round");
+          icon.setAttribute("aria-hidden", "true");
+          icon.innerHTML = '<path d="M16 5h38a5 5 0 0 1 5 5v44a5 5 0 0 1-5 5H16a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5Z"/><path d="M16 15H9a4 4 0 0 0 0 8h7M16 29H9a4 4 0 0 0 0 8h7M16 43H9a4 4 0 0 0 0 8h7M26 21h22v20H26zM31 28h12M31 34h12"/>';
+          cardHeading.prepend(icon);
+        }
         section.append(cardHeading);
+        if (card.image) {
+          const imageTitle = document.createElement("h3");
+          imageTitle.className = "document-subsection-title";
+          imageTitle.textContent = card.imageTitle;
+          const image = document.createElement("img");
+          image.className = "president-signature-image";
+          image.src = card.image;
+          image.alt = card.imageAlt;
+          image.loading = "lazy";
+          section.append(imageTitle, image);
+        }
 
         if (card.credentials) {
           const list = document.createElement("ul");
@@ -905,27 +779,43 @@
             : "Remplacez ces exemples par les liens vers vos documents.";
           const list = document.createElement("div");
           list.className = "doc-list";
-          card.documents.forEach((name) => {
+          card.documents.forEach((documentEntry) => {
+            const name = typeof documentEntry === "string" ? documentEntry : documentEntry.title;
+            const href = typeof documentEntry === "string" ? "" : documentEntry.href;
             const link = document.createElement("a");
             link.className = "doc-link";
+            if (href) {
+              link.href = href;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+            }
             const opensGuidelines = activePageId === "benevoles" && name === "Consignes bénévoles";
-            link.href = opensGuidelines ? "#consignes-benevoles" : "#";
+            if (!href) link.href = opensGuidelines ? "#consignes-benevoles" : "#";
             if (opensGuidelines) {
               link.addEventListener("click", (event) => {
                 event.preventDefault();
                 renderVolunteerGuidelines();
               });
-            } else {
+            } else if (!href) {
               link.addEventListener("click", (event) => event.preventDefault());
             }
             const linkName = document.createElement("span");
             linkName.textContent = name;
             const status = document.createElement("span");
-            status.textContent = opensGuidelines ? "Ouvrir" : "Lien à ajouter";
+            status.textContent = opensGuidelines ? "Ouvrir" : href ? "PDF" : "Lien à ajouter";
             link.append(linkName, status);
             list.append(link);
           });
           section.append(note, list);
+          (card.subsections ?? []).forEach((subsectionTitle) => {
+            const heading = document.createElement("h3");
+            heading.className = "document-subsection-title";
+            heading.textContent = subsectionTitle;
+            const emptyNote = document.createElement("p");
+            emptyNote.className = "empty-note";
+            emptyNote.textContent = "Aucun document pour le moment.";
+            section.append(heading, emptyNote);
+          });
         } else {
           const cardText = isPresidentHomeCard
             ? ""
@@ -938,7 +828,7 @@
             section.append(text);
           }
         }
-        cardContainer.append(section);
+        pageContent.append(section);
       });
 
       const prototypeLabel = document.createElement("p");
@@ -1001,15 +891,14 @@
     populateVolunteerOptions();
     updateLoginFields();
 
-    const returnToHome =
-      new URLSearchParams(window.location.search).get("retour") === "accueil";
+    const returnPage = new URLSearchParams(window.location.search).get("retour");
     const savedProfile = sessionStorage.getItem("muscu-active-profile");
-    if (returnToHome && ["president", "coachs"].includes(savedProfile)) {
+    if (["accueil", "coachs"].includes(returnPage) && ["president", "coachs"].includes(savedProfile)) {
       activeProfile = savedProfile;
       document.querySelector("#session-label").textContent = profiles[savedProfile].label;
       loginScreen.hidden = true;
       appShell.hidden = false;
-      renderPage("accueil");
+      renderPage(returnPage);
       window.history.replaceState(null, "", window.location.pathname);
     }
   </script>
