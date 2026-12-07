@@ -1,13 +1,5 @@
 [
   {
-    "id": "1fbbc793-dec9-4d92-a9ba-d443bf631527",
-    "coachName": "Madjid",
-    "eventDate": "2026-12-07",
-    "eventType": "Accident matériel",
-    "eventDetails": "test de main courante // RAS// Test effectué par le président",
-    "createdAt": "2026-12-07T13:19:08.321Z"
-  },
-  {
     "id": "c3321bdf-c32b-4c69-9b09-179ce35e004c",
     "coachName": "Bruno",
     "eventDate": "2026-12-07",
