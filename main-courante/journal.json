@@ -1,15 +1,5 @@
 [
   {
-    "id": "dbdd3eb6-e5c4-4869-86db-e2b3efdab575",
-    "coachName": "Bruno",
-    "eventDate": "2026-12-06",
-    "eventType": "Incident humain",
-    "eventDetails": "qssdv ssg htrtrrhtr hrth hdr trt rh dr r hr",
-    "createdAt": "2026-12-06T22:13:57.715Z",
-    "updatedAt": "2026-12-07T13:20:27.620Z",
-    "updatedBy": "Président"
-  },
-  {
     "id": "1fbbc793-dec9-4d92-a9ba-d443bf631527",
     "coachName": "Madjid",
     "eventDate": "2026-12-07",
